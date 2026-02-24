@@ -1,0 +1,100 @@
+
+<div class="ted">
+  <div class="ted-header">
+    <div class="ted-title">Редактирование тега</div>
+
+    <button mat-icon-button type="button" class="ted-close" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="ted-body" [formGroup]="form">
+    <!-- SOURCE -->
+    <div class="ted-source">
+      <mat-form-field appearance="outline" class="ted-source-field">
+        <mat-select formControlName="source">
+          <mat-option *ngFor="let o of sourceOptions" [value]="o.value">{{ o.label }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- COMMON -->
+    <div class="ted-grid">
+      <mat-form-field appearance="outline" class="ted-field">
+        <mat-select formControlName="inputType" [disabled]="mode !== 'user_input' && mode !== 'default'">
+          <mat-option *ngFor="let o of inputTypeOptions" [value]="o.value">{{ o.label }}</mat-option>
+        </mat-select>
+        <mat-label>Тип ввода</mat-label>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="ted-field">
+        <input matInput formControlName="tagName" placeholder="Название тега" />
+        <mat-label>Название тега</mat-label>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="ted-field">
+        <mat-select formControlName="outputFormat" [disabled]="mode !== 'user_input' && mode !== 'db'">
+          <mat-option *ngFor="let o of outputFormatOptions" [value]="o.value">{{ o.label }}</mat-option>
+        </mat-select>
+        <mat-label>Формат вывода</mat-label>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="ted-field" *ngIf="mode === 'const' || mode === 'default'">
+        <input matInput formControlName="value" placeholder="Значение" />
+        <mat-label>Значение</mat-label>
+      </mat-form-field>
+    </div>
+
+    <!-- DB MODE -->
+    <div class="ted-db" *ngIf="mode === 'db'">
+      <div class="ted-grid">
+        <mat-form-field appearance="outline" class="ted-field">
+          <mat-select formControlName="dbObject">
+            <mat-option *ngFor="let o of dbObjectOptions" [value]="o.value">{{ o.label }}</mat-option>
+          </mat-select>
+          <mat-label>Основной объект</mat-label>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ted-field">
+          <input matInput formControlName="dbField" placeholder="Поле" />
+          <mat-label>Поле</mat-label>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ted-field">
+          <mat-select formControlName="gender">
+            <mat-option *ngFor="let o of genderOptions" [value]="o.value">{{ o.label }}</mat-option>
+          </mat-select>
+          <mat-label>Род</mat-label>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ted-field">
+          <mat-select formControlName="gramCase">
+            <mat-option *ngFor="let o of caseOptions" [value]="o.value">{{ o.label }}</mat-option>
+          </mat-select>
+          <mat-label>Падеж</mat-label>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ted-field">
+          <mat-select formControlName="gramNumber">
+            <mat-option *ngFor="let o of numberOptions" [value]="o.value">{{ o.label }}</mat-option>
+          </mat-select>
+          <mat-label>Число</mat-label>
+        </mat-form-field>
+      </div>
+
+      <div class="ted-toggles">
+        <mat-checkbox formControlName="canChangeOnGenerate">Изменить при генерации</mat-checkbox>
+        <mat-checkbox formControlName="required">Обязательный тег</mat-checkbox>
+      </div>
+    </div>
+
+    <!-- NON-DB REQUIRED -->
+    <div class="ted-toggles" *ngIf="mode !== 'db'">
+      <mat-checkbox formControlName="required">Обязательный тег</mat-checkbox>
+    </div>
+
+    <div class="ted-actions">
+      <button mat-raised-button type="button" class="ted-apply" (click)="apply()">Применить</button>
+    </div>
+  </div>
+</div>

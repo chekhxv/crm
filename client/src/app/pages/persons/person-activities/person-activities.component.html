@@ -1,0 +1,52 @@
+<div class="form-group">
+  <button mat-icon-button [matMenuTriggerFor]="actions" class="header-button">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+  <mat-menu #actions="matMenu">
+    <button mat-menu-item (click)="backToPerson()">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Назад к человеку</span>
+    </button>
+  </mat-menu>
+
+  <mat-form-field class="mat-mdc-form-field">
+    <mat-label>Название</mat-label>
+    <input matInput placeholder="Введите запрос..." (keyup)="preApplyFilter($event, 'name')">
+  </mat-form-field>
+
+  <mat-form-field class="mat-mdc-form-field">
+    <mat-label>Дата начала</mat-label>
+    <mat-date-range-input [rangePicker]="picker1">
+      <input matStartDate placeholder="ДД.ММ.ГГГГ" (dateChange)="applyFilter($event.value, 'start_period_from', 'date')">
+      <input matEndDate placeholder="ДД.ММ.ГГГГ" (dateChange)="applyFilter($event.value, 'start_period_to', 'date')">
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker1></mat-date-range-picker>
+  </mat-form-field>
+
+  <mat-form-field class="mat-mdc-form-field">
+    <mat-label>Дата окончания</mat-label>
+    <mat-date-range-input [rangePicker]="picker2">
+      <input matStartDate placeholder="ДД.ММ.ГГГГ" (dateChange)="applyFilter($event.value, 'end_period_from', 'date')">
+      <input matEndDate placeholder="ДД.ММ.ГГГГ" (dateChange)="applyFilter($event.value, 'end_period_to', 'date')">
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker2></mat-date-range-picker>
+  </mat-form-field>
+</div>
+
+<div class="container">
+  <div class="activity-container">
+    @for (item of activities; track item) {
+      <app-activity-card [activity]="item" (onDelete)="resetAndLoad()"></app-activity-card>
+    }
+
+    @if (isLoading && !isExhausted && activities.length === 0) {
+      <div style="padding:12px;opacity:.7">Загружаем мероприятия…</div>
+    }
+
+    @if (!isLoading && activities.length === 0) {
+      <div style="padding:12px;opacity:.7">Ничего не найдено.</div>
+    }
+  </div>
+</div>

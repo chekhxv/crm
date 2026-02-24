@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="top-menu">
+    <action-select name="Формы" [actions]="formActions" [grey]="true" />
+
+    <button mat-fab color="primary" class="mod" (click)="openGroupPeriods()">
+      <mat-icon>event</mat-icon>
+    </button>
+
+    <action-select name="Документы" [actions]="documentActions" />
+  </div>
+
+  <div class="tab-container">
+    <div class="tab-group">
+      <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
+
+        <mat-tab label="Основная информация">
+          <app-dynamic-fields-form [item]="group" [fields]="structuredFields" [sections]="structuredSections"
+            (onUpdate)="updateGroup($event)"></app-dynamic-fields-form>
+        </mat-tab>
+
+        <mat-tab label="Участники">
+
+          <div class="participations-container">
+            @if (id && typeId) {
+            <app-dynamic-fields-table entityPage="person_group_links" fieldsPage="person_group_fields"
+              [showHeader]="false" (runFunction)="childFunction($event)" [manageMenu]="manageMenu" dblClick="edit"
+              [updater]="tableUpdater" [params]="{'type_id': typeId, 'group_type_id': typeId, 'group_id': id}">
+            </app-dynamic-fields-table>
+            }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </div>
+</div>

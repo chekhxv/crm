@@ -1,0 +1,42 @@
+@for (row of fields; track row; let row_index = $index) {
+<div class="row-container">
+  @for (col of row; track col; let col_index = $index) {
+  <div class="field-container">
+    <app-dynamic-type-field type-field
+      [field]="col"
+      [disabled]="isDisabled(col)"
+      [value]="item[col.id] || item.data?.[col.id]"
+      (onUpdate)="updateField($event, col.id, col)">
+    </app-dynamic-type-field>
+  </div>
+  }
+</div>
+}
+
+@if (sections && sections.length) {
+<mat-accordion>
+  @for (section of sections; track section; let index = $index) {
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ section.name || 'Раздел ' + (index + 1) }}</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div>
+      @for (row of section.fields; track row; let row_index = $index) {
+      <div class="row-container">
+        @for (col of row; track col; let col_index = $index) {
+        <div class="field-container">
+          <app-dynamic-type-field
+            [field]="col"
+            [disabled]="isDisabled(col)"
+            [value]="item[col.id] || item.data?.[col.id]"
+            (onUpdate)="updateField($event, col.id, col)">
+          </app-dynamic-type-field>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </mat-expansion-panel>
+  }
+</mat-accordion>
+}

@@ -1,0 +1,51 @@
+@if (list && form) {
+<h3>{{list.name}}</h3>
+<p>Настройки -> Списки -> {{isSys ? 'Системные' : 'Пользовательские'}} списки -> {{list.name}}</p>
+
+<form [formGroup]="form">
+  @if (!isSys) {
+  <div formGroupName="list">
+    <mat-form-field class="input">
+      <mat-label>Название списка</mat-label>
+      <input matInput formControlName="name" (change)="saveList()">
+    </mat-form-field>
+
+    <!-- change NOT working -->
+    <mat-checkbox matInput formControlName="is_scale" (change)="saveList()">
+      Является шкалой
+    </mat-checkbox>
+  </div>
+
+  <h6>Пункты списка</h6>
+  }
+
+  <ng-container formArrayName="options">
+    @for (ctrl of optionControls; track ctrl; let i = $index) {
+    <div [formGroupName]="i" (change)="saveOption(ctrl)">
+      <mat-form-field class="input">
+        <mat-label>Название</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+
+      @if (list.is_scale) {
+      <mat-form-field class="input">
+        <mat-label>Балл</mat-label>
+        <input matInput type="number" formControlName="score">
+      </mat-form-field>
+      }
+
+      <button mat-button class="button" (click)="deleteOption(i)">Удалить</button>
+
+    </div>
+    }
+  </ng-container>
+
+  <button mat-flat-button class="button" (click)="addOptionFormGroup()">Добавить пункт</button>
+  @if (!isSys) {
+  <button mat-button class="button" (click)="deleteList()">Удалить список</button>
+  }
+
+</form>
+} @else {
+<app-loader></app-loader>
+}

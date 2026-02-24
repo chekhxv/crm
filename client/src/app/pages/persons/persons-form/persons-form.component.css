@@ -1,0 +1,145 @@
+:host {
+    display: block;
+    width: 100%;
+    --field-min: 220px;
+    --field-gap: 16px;
+}
+
+.delete-tab-button {
+    margin: 8px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+.tab-container {
+    width: 100%;
+    display: inline-block;
+}
+
+.tab-group {
+    width: 100%;
+    position: relative;
+    display: inline-block;
+}
+
+.add-tab-button-container {
+    padding: 8px;
+    width: 160px;
+    position: relative;
+    display: inline-block;
+    float: inline-end;
+}
+
+.row-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(var(--field-min), 1fr));
+    gap: var(--field-gap);
+    width: 100%;
+    box-sizing: border-box;
+    align-items: start;
+}
+
+field-container {
+    width: 100%;
+    min-width: 0;
+    /* важно: разрешаем сжиматься внутри грида */
+    box-sizing: border-box;
+    padding: 0;
+    /* если хочешь внутренние отступы — добавь */
+}
+
+.card-content>span {
+    display: inline-block;
+    vertical-align: text-bottom;
+}
+
+.user-container {
+    margin-bottom: 16px;
+}
+
+.panel.readonly {
+    position: relative;
+}
+
+.panel.readonly::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .02);
+    backdrop-filter: grayscale(1);
+    pointer-events: all;
+    cursor: not-allowed;
+}
+
+.field-container .mat-mdc-form-field,
+.field-container .mat-mdc-form-field-infix,
+.field-container .mat-mdc-text-field-wrapper {
+    width: 100%;
+}
+
+.field-container.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* persons-form.component.css */
+.delete-tab-button {
+    margin: 8px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+.tab-container {
+    width: 100%;
+    display: inline-block;
+}
+
+.tab-group {
+    width: 100%;
+    position: relative;
+    display: inline-block;
+}
+
+.add-tab-button-container {
+    padding: 8px;
+    width: 160px;
+    float: inline-end;
+}
+
+.card-content>span {
+    display: inline-block;
+    vertical-align: text-bottom;
+}
+
+.user-container {
+    margin-bottom: 16px;
+}
+
+.panel.readonly {
+    position: relative;
+}
+
+.panel.readonly::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .02);
+    backdrop-filter: grayscale(1);
+    pointer-events: all;
+    cursor: not-allowed;
+}
+
+/* НЕТ row-container / field-container тут! */
+
+.top-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 15px;
+}

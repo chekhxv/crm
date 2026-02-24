@@ -1,0 +1,69 @@
+.ted {
+  width: 100%;
+}
+
+.ted-header {
+  position: relative;
+  padding: 22px 24px 10px 24px;
+}
+
+.ted-title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.ted-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+
+.ted-body {
+  padding: 0 24px 22px 24px;
+}
+
+.ted-source {
+  margin: 8px 0 16px;
+  background: #f7e9ee;
+  border-radius: 14px;
+  padding: 10px 10px;
+}
+
+.ted-source-field {
+  width: 100%;
+}
+
+.ted-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 12px;
+  align-items: start;
+}
+
+.ted-field {
+  width: 100%;
+}
+
+.ted-db {
+  margin-top: 6px;
+}
+
+.ted-toggles {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.ted-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.ted-apply {
+  min-width: 180px;
+  border-radius: 12px;
+}

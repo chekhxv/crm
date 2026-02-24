@@ -1,0 +1,89 @@
+<h2 mat-dialog-title>Редактирование поля</h2>
+<mat-dialog-content [formGroup]="form">
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Название</mat-label>
+      <input matInput placeholder="Название" formControlName="name" required />
+    </mat-form-field>
+  </div>
+
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Placeholder</mat-label>
+      <input matInput placeholder="Placeholder" formControlName="placeholder" />
+    </mat-form-field>
+  </div>
+
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Подсказка</mat-label>
+      <textarea matInput placeholder="Подсказка для заполняющего поле" formControlName="help"></textarea>
+    </mat-form-field>
+  </div>
+
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Тип поля</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="text">Текст</mat-option>
+        <mat-option value="list">Значение из списка</mat-option>
+        <mat-option value="boolean">Логическое значение</mat-option>
+        <mat-option value="integer">Целое число</mat-option>
+        <mat-option value="float">Дробное число</mat-option>
+        <mat-option value="date">Дата</mat-option>
+        <mat-option value="time">Время</mat-option>
+        <!-- <mat-option value="interval">Интервал</mat-option> -->
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (form.value.type == 'list') {
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Список</mat-label>
+      <mat-select formControlName="list_id">
+        @for (list of lists; track list.id) {
+        <mat-option [value]="list.id">{{list.name}}</mat-option>
+        }
+
+      </mat-select>
+    </mat-form-field>
+  </div>
+  }
+
+  @if (form.value.type == 'list' || form.value.type == 'text') {
+  <div class="field-container">
+    <mat-checkbox formControlName="is_multi">Мультивыбор</mat-checkbox>
+  </div>
+  }
+
+  <div class="field-container">
+    <mat-checkbox formControlName="is_required">Обязательный</mat-checkbox>
+  </div>
+
+  <div class="field-container">
+    <mat-checkbox formControlName="is_hidden">Скрытый</mat-checkbox>
+  </div>
+
+  <!-- <div class="field-container">
+    <mat-checkbox formControlName="is_auto">Автозаполнение</mat-checkbox>
+  </div>
+
+  @if (form.value.is_auto) {
+  <div class="field-container">
+    <mat-form-field>
+      <mat-label>Код автозаполнения</mat-label>
+      <input matInput placeholder="SQL" formControlName="auto" />
+    </mat-form-field>
+  </div>
+  } -->
+
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="close()">Отмена</button>
+  @if(form) {
+  <button mat-button (click)="save()" [disabled]="form.disabled || form.invalid">Сохранить</button>
+  }
+
+</mat-dialog-actions>

@@ -1,0 +1,41 @@
+<div class="toolbar">
+  <button mat-button (click)="back()">
+    <mat-icon>arrow_back</mat-icon>
+    Назад к человеку
+  </button>
+</div>
+
+<table mat-table [dataSource]="rows" class="mat-elevation-z1">
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Группа</th>
+    <td mat-cell *matCellDef="let r">{{ r.groupName }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef>Тип</th>
+    <td mat-cell *matCellDef="let r">{{ r.groupTypeName }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="role">
+    <th mat-header-cell *matHeaderCellDef>Роль</th>
+    <td mat-cell *matCellDef="let r">{{ r.roleLabel ?? '—' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="number">
+    <th mat-header-cell *matHeaderCellDef>№</th>
+    <td mat-cell *matCellDef="let r">{{ r.number ?? '—' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Действия</th>
+    <td mat-cell *matCellDef="let r">
+      <button mat-button (click)="openGroup(r.groupId)">
+        <mat-icon>open_in_new</mat-icon>
+        Открыть
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="cols"></tr>
+  <tr mat-row *matRowDef="let row; columns: cols"></tr>
+</table>

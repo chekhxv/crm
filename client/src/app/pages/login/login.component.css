@@ -1,0 +1,45 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.center-title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+mat-card-title {
+    text-align: center;
+    font-size: 24px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 400px;
+}
+
+mat-card {
+    display: block;
+    width: 100%;
+    padding: 20px;
+}
+
+mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.button-block {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+    gap: 10px;
+}
+
+.button {
+    min-width: 140px;
+}

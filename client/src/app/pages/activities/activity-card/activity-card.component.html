@@ -1,0 +1,40 @@
+<mat-card appearance="outlined" (dblclick)="openDetails()">
+  <mat-card-header>
+    <mat-card-title>{{activity.name}}</mat-card-title>
+    <mat-card-subtitle>{{getEventDate(activity)}}</mat-card-subtitle>
+  </mat-card-header>
+
+  @if (activity.children && activity.children.length) {
+  <div class="children-container">
+    <div class="button-container">
+      <button mat-fab (click)="toggleChildren()">
+        <mat-icon>{{isChildrenShow ? 'close' : 'add'}}</mat-icon>
+      </button>
+    </div>
+
+    <div class="children-activity-container">
+      @if (isChildrenShow) {
+      @for (item of activity.children; track item) {
+      <app-activity-card [activity]="item" (onDelete)="deleteChild($event)"></app-activity-card>
+      }
+      }
+      @else {
+      <mat-card appearance="outlined" (click)="toggleChildren()">
+        <mat-card-header>
+          <mat-card-title>Вложенные мероприятия</mat-card-title>
+          <mat-card-subtitle>Развернуть</mat-card-subtitle>
+        </mat-card-header>
+      </mat-card>
+      }
+    </div>
+  </div>
+  }
+
+  <mat-card-actions>
+    <button mat-button (click)="openDetails()">Редактировать</button>
+    @if(canDelete) {
+    <button mat-button (click)="deleteActivity()">Удалить</button>
+    }
+  </mat-card-actions>
+</mat-card>
+<br>

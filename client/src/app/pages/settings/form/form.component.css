@@ -1,0 +1,81 @@
+:host {
+  --form-grid-gap: 15px;
+  --form-grid-min: 160px;       
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(var(--form-grid-min), 1fr));
+  gap: var(--form-grid-gap);
+  width: 100%;
+  position: relative;
+  padding: 15px;
+  border: solid 1px #ccc;
+  min-height: 60px;
+  border-radius: 4px;
+  margin-right: 15px;
+  margin-bottom: 15px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.first-list {
+  border: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.box {
+  padding: 20px 10px;
+  border: solid 1px #ccc;
+  border-radius: 4px;
+  color: #000;
+  background: #fff;
+  text-align: center;
+  font-size: 14px;
+
+  width: 100%;        
+  min-width: 0;       
+  box-sizing: border-box;
+  cursor: move;
+  display: block;
+}
+
+.box .icon-btn {
+  cursor: pointer;
+}
+
+.box.box-button {
+  grid-column: 1 / -1;            /* на всю строку */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  cursor: default;
+}
+
+.box.box-button .button {
+  margin-right: 5px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-bottom: -16px;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+.cdk-drag-placeholder { opacity: 0; }
+.cdk-drag-animating  { transition: transform 250ms cubic-bezier(0,0,0.2,1); }
+

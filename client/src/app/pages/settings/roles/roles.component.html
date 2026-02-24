@@ -1,0 +1,113 @@
+<div class="matrix-container mat-elevation-z1">
+  <table mat-table [dataSource]="dataSource" class="mat-table">
+
+    <!-- ===== Шапки (первая и вторая) ===== -->
+    <ng-container *ngFor="let grp of firstHeaderGroups" [matColumnDef]="grp.key">
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="grp.span" class="group-header">
+        {{ grp.label }}
+      </th>
+      <td mat-cell *matCellDef class="skip-col"></td>
+    </ng-container>
+
+    <!-- ===== Кнопка + / delete ===== -->
+    <ng-container matColumnDef="add">
+      <th mat-header-cell *matHeaderCellDef>
+        <button mat-icon-button color="primary" (click)="addRow()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </th>
+      <td mat-cell *matCellDef="let row; let i=index">
+        <button mat-icon-button color="warn" (click)="deleteRow(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- ===== Название роли ===== -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>
+        <p class="cell-text">Название</p>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <input matInput [(ngModel)]="row.name" (ngModelChange)="onNameInput(row)" />
+      </td>
+    </ng-container>
+
+    <!-- ===== Люди R/W/D/M ===== -->
+    <ng-container *ngFor="let key of permKeys" [matColumnDef]="'p_' + key">
+      <th mat-header-cell *matHeaderCellDef>{{ key }}</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [(ngModel)]="row.people[key]" (change)="onAccessToggle(row)" [disabled]="row.isSelf && key==='M'">
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ===== Группы полей (люди) ===== -->
+    <ng-container matColumnDef="pFG_select">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let row">
+        <mat-form-field appearance="fill">
+          <mat-select multiple [(ngModel)]="row.selectedPeopleFieldGroups"
+            (selectionChange)="onPersonSectionSelect(row)">
+            <mat-option *ngFor="let field of row.peopleFieldGroups" [value]="field.id">
+              {{ field.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <!-- ===== Группы R/W/D/M ===== -->
+    <ng-container *ngFor="let key of permKeys" [matColumnDef]="'g_' + key">
+      <th mat-header-cell *matHeaderCellDef>{{ key }}</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [(ngModel)]="row.groups[key]" (change)="onAccessToggle(row)" [disabled]="row.isSelf && key==='M'">
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ===== Типы групп ===== -->
+    <ng-container matColumnDef="gT_select">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let row">
+        <mat-form-field appearance="fill">
+          <mat-select multiple [(ngModel)]="row.selectedGroupTypes" (selectionChange)="onGroupTypeSelect(row)">
+            <mat-option *ngFor="let type of row.groupTypes" [value]="type.id">
+              {{ type.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <!-- ===== Группы полей (группы) ===== -->
+    <ng-container matColumnDef="gFG_select">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let row">
+        <mat-form-field appearance="fill">
+          <mat-select multiple [(ngModel)]="row.selectedGroupFieldGroups"
+            (selectionChange)="onGroupFieldGroupSelect(row)">
+            <mat-option *ngFor="let field of row.groupFieldGroups" [value]="field.id">
+              {{ field.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <!-- ===== Пользователи R/W/D/M ===== -->
+    <ng-container *ngFor="let key of permKeys" [matColumnDef]="'u_' + key">
+      <th mat-header-cell *matHeaderCellDef>{{ key }}</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [(ngModel)]="row.users[key]" (change)="onAccessToggle(row)" [disabled]="row.isSelf && key==='M'">
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ===== Строки таблицы ===== -->
+    <tr mat-header-row *matHeaderRowDef="firstHeaderColumnKeys; sticky:true"></tr>
+    <tr mat-header-row *matHeaderRowDef="secondHeaderColumns; sticky:true"></tr>
+    <tr mat-row *matRowDef="let row; columns: secondHeaderColumns"></tr>
+
+  </table>
+</div>

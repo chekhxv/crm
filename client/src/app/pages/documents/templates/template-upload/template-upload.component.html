@@ -1,0 +1,117 @@
+<section class="docs-scope docs-page">
+
+<div class="page">
+  <!-- Title row -->
+  <div class="title-row">
+    <button mat-icon-button class="back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="title">
+      <div class="h1">Загрузка шаблона</div>
+      <button mat-icon-button class="tiny">
+        <mat-icon>filter_alt</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- File row -->
+  <div class="file-row">
+    <mat-icon class="file-ic">description</mat-icon>
+    <a class="file-link" href="javascript:void(0)">{{ fileName }}</a>
+    <span class="file-size">{{ fileSize }}</span>
+    <span class="file-muted">Загрузить новый</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT COLUMN -->
+    <div class="left">
+      <div class="block">
+        <div class="label">Название</div>
+        <mat-form-field appearance="outline" class="dc-field w">
+          <input matInput placeholder="Input" formControlName="title" [formGroup]="form" />
+        </mat-form-field>
+      </div>
+
+      <div class="block">
+        <div class="label">Формат документа при экспорте:</div>
+        <div class="export-list" [formGroup]="form.get('export')!">
+          <div class="dc-check" [class.is-checked]="isExportChecked('pdf')">
+            <mat-checkbox formControlName="pdf">Pdf</mat-checkbox>
+          </div>
+
+          <div class="dc-check" [class.is-checked]="isExportChecked('docx')">
+            <mat-checkbox formControlName="docx">Docx</mat-checkbox>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="label">Применимость шаблона:</div>
+
+        <mat-expansion-panel class="panel" expanded>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Люди</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="panel-body" [formGroup]="form.get('applicability')!">
+            <mat-checkbox formControlName="people">Сущность к которой можно привязать шаблон</mat-checkbox>
+            <mat-checkbox formControlName="groups">Сущность к которой можно привязать шаблон</mat-checkbox>
+            <mat-checkbox formControlName="events">Сущность к которой можно привязать шаблон</mat-checkbox>
+            <mat-checkbox formControlName="settings">Сущность к которой можно привязать шаблон</mat-checkbox>
+          </div>
+        </mat-expansion-panel>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right">
+      <div class="label">Найденные теги:</div>
+
+      <div class="tags-grid">
+        <!-- DB tags колонка -->
+        <div class="tag-col">
+          <div class="tag-card" *ngFor="let t of dbTags">
+            <mat-icon class="tag-ic">settings</mat-icon>
+
+            <mat-form-field appearance="outline" class="dc-field w">
+              <input matInput [value]="t.tagName" readonly />
+            </mat-form-field>
+
+            <div class="meta">{{ t.meta }}</div>
+
+            <button mat-stroked-button class="edit-btn" (click)="editTag(t)">
+              <mat-icon>edit</mat-icon>
+              Редактировать
+            </button>
+          </div>
+        </div>
+
+        <!-- User input tags колонка -->
+        <div class="tag-col">
+          <div class="tag-card" *ngFor="let t of inputTags">
+            <mat-icon class="tag-ic">person</mat-icon>
+
+            <mat-form-field appearance="outline" class="dc-field w">
+              <input matInput [value]="t.prompt" readonly />
+            </mat-form-field>
+
+            <div class="meta">{{ t.meta }}</div>
+
+            <button mat-stroked-button class="edit-btn" (click)="editTag(t)">
+              <mat-icon>edit</mat-icon>
+              Редактировать
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" class="dc-btn-primary" (click)="save()">Сохранить</button>
+        <button mat-button class="dc-btn-ghost" (click)="cancel()">Отменить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>

@@ -1,0 +1,39 @@
+<div class="dc-dialog">
+  <div class="dc-dialog__header">
+    <div class="dc-dialog__title">Загрузка шаблона</div>
+
+    <button type="button" class="dc-icon-btn" (click)="close()" aria-label="Закрыть">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dc-dialog__subtitle">Загрузить файл шаблона</div>
+
+  <div
+    class="dc-dropzone"
+    [class.dc-dropzone--drag]="isDragging"
+    (click)="openPicker()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    role="button"
+    tabindex="0"
+  >
+    <div class="dc-dropzone__text">
+      Перетащите файл шаблона или
+      <span class="dc-link" (click)="$event.stopPropagation(); openPicker()">выберите на компьютере</span>
+    </div>
+  </div>
+
+  <div class="dc-hint">Формат файлов: docx, pdf</div>
+
+  <div class="dc-error" *ngIf="errorText">{{ errorText }}</div>
+
+  <input
+    #fileInput
+    class="dc-hidden-input"
+    type="file"
+    [accept]="accept"
+    (change)="onFileChange($event)"
+  />
+</div>

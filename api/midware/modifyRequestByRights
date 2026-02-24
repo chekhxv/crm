@@ -1,0 +1,47 @@
+const { isUUID } = require('validator');
+const errorHandler = require('../../utils/errorHandler');
+const { isNil } = require("lodash");
+module.exports = async function modifyRequestByRights(req, res, next) {
+    try {
+        var filterUUID = function (request, list) {
+            //console.log("keys = " + Object.keys(list));
+            Object.keys(list).filter(key => {
+                if (key != 'person_type_id' && key != 'list_id' && key != 'accessUUID' && key != 'person_section_allow'
+                    && key != 'group_section_allow' && key != 'group_type_allow' && key != 'limit' && key != 'offset'
+                ) {
+                    //console.log(JSON.stringify(list[key]));
+                    if (isUUID(key)) {
+                        if (JSON.stringify(request.body.allowedGroupFields)?.includes(key) ||
+                            JSON.stringify(request.body.allowedPersonFields)?.includes(key) || JSON.stringify(request.body.allowedPersonGroupFields)?.includes(key) ||
+                            JSON.stringify(request.body.accessUUID.person_section_allow)?.includes(key) || JSON.stringify(request.body.accessUUID.group_section_allow)?.includes(key) ||
+                            JSON.stringify(request.body.accessUUID.group_type_allow)?.includes(key) == true
+                        ) {
+                            return false;
+                        } else {
+                            return true;
+                        }
+                    } else {
+                        return false;
+                    };
+                }
+                else return false;
+            }).forEach(key => delete list[key]);
+            return list;
+        }
+        if (!isNil(req.body)) {
+            req.body = filterUUID(req, req.body);
+            //console.log("req.body = " + JSON.stringify(req.body));
+        }
+        if (!isNil(req.params)) {
+            req.params = filterUUID(req, req.params);
+            //console.log("req.params = " + JSON.stringify(req.params));
+        }
+        if (!isNil(req.query)) {
+            req.query = filterUUID(req, req.query);
+            //console.log("req.query = " + JSON.stringify(req.query));
+        }
+        next();
+    } catch (e) {
+        errorHandler(res, e);
+    }
+}

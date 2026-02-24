@@ -1,0 +1,20 @@
+<div [class.readonly-mask]="disabled">
+  @if (field.is_multi) {
+    @if (field.type === 'text') {
+      <app-chips-input [value]="value" [field]="field" (onUpdate)="updateData($event)"></app-chips-input>
+    }
+    @if (field.type === 'list') {
+      <app-multichoice-input [value]="value" [field]="field" (onUpdate)="updateData($event)"></app-multichoice-input>
+    }
+  } @else {
+    @if (field.type === 'text' || field.type === 'integer' || field.type === 'float') {
+      <app-text-input [value]="value" [field]="field" (onUpdate)="updateData($event)"></app-text-input>
+    } @else if (field.type === 'date') {
+      <app-date-input [value]="value" [field]="field" (onUpdate)="updateData($event)"></app-date-input>
+    } @else if (field.type === 'boolean') {
+      <app-boolean-input [value]="value" [field]="field" (onUpdate)="updateData($event)"></app-boolean-input>
+    } @else if (field.type === 'list') {
+      <app-select-input [value]="value" [field]="field" [options]="field.options ?? []" (onUpdate)="updateData($event)"></app-select-input>
+    }
+  }
+</div>

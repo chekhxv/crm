@@ -1,0 +1,73 @@
+<h3>Редактирование формы</h3>
+<p>{{ codeName }} -> {{ typeName }}</p>
+
+<div
+  cdkDropList
+  cdkDropListOrientation="mixed"
+  class="list first-list"
+  (cdkDropListDropped)="drop($event)"
+  [cdkDropListData]="fieldsNull"
+  id="list-{{ sections.length }}"
+  [cdkDropListConnectedTo]="getConnectTo(sections.length)"
+>
+  @for (item of fieldsNull; track item.id) { 
+    <div class="box" cdkDrag>
+      {{ item.name || 'Без названия' }}
+      <div>
+        <mat-icon fontIcon="edit"   class="icon-btn" (click)="editField(item)"></mat-icon>
+        <mat-icon fontIcon="delete" class="icon-btn" (click)="deleteField(item)"></mat-icon>
+      </div>
+    </div>
+  }
+
+  <div class="box box-button">
+    <button mat-button class="button" (click)="addField(null)">Добавить поле</button>
+  </div>
+</div>
+
+<div cdkDropList (cdkDropListDropped)="sectionsDrop($event)">
+  @for (section of sections; track section.id; let i = $index) { 
+    <div
+      cdkDrag
+      cdkDropList
+      cdkDropListOrientation="mixed"
+      class="list"
+      (cdkDropListDropped)="drop($event)"
+      [cdkDropListData]="section.fields"
+      id="list-{{ i }}"
+      [cdkDropListConnectedTo]="getConnectTo(i)"
+    >
+      <mat-form-field class="full-width">
+        <mat-label>Название</mat-label>
+        <input
+          matInput
+          placeholder="Раздел {{ i + 1 }}"
+          type="text"
+          [value]="section.name"
+          (change)="editSection($event, section)"
+        />
+      </mat-form-field>
+
+      @for (item of section.fields; track item.id) { 
+        <div class="box" cdkDrag>
+          {{ item.name || 'Без названия' }}
+          <div>
+            <mat-icon fontIcon="edit"   class="icon-btn" (click)="editField(item)"></mat-icon>
+            <mat-icon fontIcon="delete" class="icon-btn" (click)="deleteField(item)"></mat-icon>
+          </div>
+        </div>
+      }
+
+      <div class="box box-button">
+        <button mat-button class="button" (click)="addField(i)">Добавить поле</button>
+        @if (!section.fields.length) {
+          <button mat-button class="button" (click)="deleteSection(section)">Удалить секцию</button>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<div class="last-box-button">
+  <button mat-button class="button" (click)="addSection()">Добавить секцию</button>
+</div>

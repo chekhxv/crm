@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content class="mat-typography">
+
+    <form [formGroup]="form">
+        <section class="section" formArrayName="types">
+            @for(type of typeControls; track type; let i = $index) {
+            <p><mat-checkbox [formControlName]="i">{{data.list[i].name}}</mat-checkbox></p>
+            }
+        </section>
+    </form>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="null">Закрыть</button>
+    <button mat-button [mat-dialog-close]="typeValues">Сохранить</button>
+</mat-dialog-actions>

@@ -1,0 +1,72 @@
+.matrix-container {
+    overflow: auto;
+    padding: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+table th,
+table td {
+    border: 1px solid #111;
+    padding: 4px 8px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cell-text {
+    display: inline-block;
+    text-align: center;
+}
+
+.group-header {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.skip-col {
+    display: none !important;
+}
+
+.mat-checkbox-layout .mat-checkbox-label {
+    color: #111;
+}
+
+.mat-header-row {
+    background: #fff;
+}
+
+table td {
+    padding: 0;
+}
+
+table th button,
+table td button,
+table td .mat-checkbox,
+table td input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+table td input {
+    text-align: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+
+th.mat-mdc-header-cell {
+  text-align: center !important;
+}
+
+.mat-column-name, th.mat-column-name { min-width: 200px !important; max-width: 500px; }

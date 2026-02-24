@@ -1,0 +1,9 @@
+<mat-form-field class="full-width">
+  <mat-label>{{field.name}}</mat-label>
+  <mat-select matInput [formControl]="control" (selectionChange)="onChange()">
+    <mat-option [value]="null">Очистить</mat-option>
+    @for (option of options; track option) {
+    <mat-option [value]="option.id">{{option.name}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

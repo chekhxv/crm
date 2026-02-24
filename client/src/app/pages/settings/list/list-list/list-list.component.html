@@ -1,0 +1,26 @@
+<mat-tab-group>
+  <mat-tab>
+    <ng-template mat-tab-label>
+      Пользовательские списки
+    </ng-template>
+    <button mat-flat-button class="button" (click)="addList()">Добавить</button>
+
+    @for (item of userLists; track item) {
+    <mat-list-item role="listitem" (click)="openList(item.id)">
+      {{item.name}}
+    </mat-list-item>
+    }
+
+  </mat-tab>
+
+  <mat-tab>
+    <ng-template mat-tab-label>
+      Системные списки
+    </ng-template>
+    @for (item of systemLinks; track item) {
+    <mat-list-item role="listitem" (click)="openList(item.id)">
+      {{item.name}}
+    </mat-list-item>
+    }
+  </mat-tab>
+</mat-tab-group>

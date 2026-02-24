@@ -1,0 +1,145 @@
+/* Scope: заверни документы в <div class="dc-scope">...</div>
+   Тогда эти оверрайды не расползутся по всему проекту. */
+
+.dc-scope {
+  --dc-bg: #fbfafb;
+  --dc-surface: #ffffff;
+  --dc-surface-2: #f6f5f6;
+
+  --dc-text: #1f1f1f;
+  --dc-text-2: #6f6a6c;
+
+  --dc-border: #e7e0e3;
+
+  /* главный “пудровый” */
+  --dc-pink-100: #fae8ed;
+  --dc-pink-150: #f7ced3;
+  --dc-pink-200: #f2b5be;
+
+  --dc-shadow: 0 10px 30px rgba(35, 20, 26, 0.14);
+  --dc-shadow-soft: 0 6px 18px rgba(35, 20, 26, 0.10);
+
+  --dc-radius-lg: 18px;
+  --dc-radius-md: 14px;
+  --dc-radius-sm: 12px;
+
+  background: var(--dc-bg);
+  color: var(--dc-text);
+}
+
+/* ===== Buttons (mat-mdc) ===== */
+.dc-scope .mat-mdc-unelevated-button,
+.dc-scope .mat-mdc-raised-button {
+  --mdc-filled-button-container-shape: var(--dc-radius-md);
+  --mdc-protected-button-container-shape: var(--dc-radius-md);
+  border-radius: var(--dc-radius-md);
+}
+
+.dc-scope .dc-btn-primary.mat-mdc-unelevated-button,
+.dc-scope .dc-btn-primary.mat-mdc-raised-button {
+  --mdc-filled-button-container-color: var(--dc-pink-150);
+  --mdc-filled-button-label-text-color: var(--dc-text);
+  --mdc-protected-button-container-color: var(--dc-pink-150);
+  --mdc-protected-button-label-text-color: var(--dc-text);
+  box-shadow: none;
+}
+
+.dc-scope .dc-btn-primary.mat-mdc-unelevated-button:hover,
+.dc-scope .dc-btn-primary.mat-mdc-raised-button:hover {
+  filter: brightness(0.98);
+}
+
+.dc-scope .dc-btn-primary.mat-mdc-unelevated-button:active,
+.dc-scope .dc-btn-primary.mat-mdc-raised-button:active {
+  filter: brightness(0.96);
+}
+
+.dc-scope .mat-mdc-button:focus-visible,
+.dc-scope .mat-mdc-unelevated-button:focus-visible,
+.dc-scope .mat-mdc-raised-button:focus-visible,
+.dc-scope .mat-mdc-outlined-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242, 181, 190, 0.55);
+  border-radius: var(--dc-radius-md);
+}
+
+/* ===== Form fields ===== */
+.dc-scope .mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: var(--dc-radius-md);
+  --mdc-outlined-text-field-outline-color: var(--dc-border);
+  --mdc-outlined-text-field-hover-outline-color: rgba(242, 181, 190, 0.90);
+  --mdc-outlined-text-field-focus-outline-color: rgba(242, 181, 190, 1);
+
+  --mdc-outlined-text-field-input-text-color: var(--dc-text);
+  --mdc-outlined-text-field-label-text-color: var(--dc-text-2);
+
+  --mat-form-field-container-text-color: var(--dc-text);
+}
+
+.dc-scope .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: var(--dc-surface);
+  border-radius: var(--dc-radius-md);
+}
+
+/* чуть “пухлее” внутренние отступы */
+.dc-scope .mat-mdc-form-field-infix {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* ===== Select panel / Menu ===== */
+.mat-mdc-select-panel {
+  border-radius: 16px !important;
+  background: #f5f4f4 !important;
+  box-shadow: var(--dc-shadow) !important;
+  padding: 6px 0 !important;
+}
+
+.mat-mdc-menu-panel {
+  border-radius: 16px !important;
+  box-shadow: var(--dc-shadow) !important;
+  overflow: hidden;
+}
+
+/* ===== Dialog surface =====
+   В MatDialog добавляй panelClass: 'dc-dialog'
+   MatDialog.open(..., { panelClass: 'dc-dialog' })
+*/
+.cdk-overlay-pane.dc-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 20px !important;
+  box-shadow: var(--dc-shadow) !important;
+  overflow: hidden;
+  background: var(--dc-surface);
+}
+
+/* ===== Expansion panel ===== */
+.dc-scope .mat-expansion-panel {
+  border-radius: var(--dc-radius-lg) !important;
+  box-shadow: none;
+  border: 1px solid var(--dc-border);
+  overflow: hidden;
+}
+
+.dc-scope .mat-expansion-panel-header {
+  background: var(--dc-surface-2);
+}
+
+/* ===== Checkbox (чтобы было мягче) ===== */
+.dc-scope .mat-mdc-checkbox .mdc-checkbox__background {
+  border-radius: 6px;
+}
+
+/* === Dialog base (Documents) === */
+.dc-dialog-panel .mat-mdc-dialog-container {
+  padding: 0 !important;
+}
+
+.dc-dialog-panel .mdc-dialog__surface {
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22) !important;
+}
+
+.dc-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.35) !important;
+}

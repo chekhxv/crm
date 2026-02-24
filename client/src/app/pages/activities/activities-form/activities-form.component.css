@@ -1,0 +1,29 @@
+.tab-icon {
+  margin-right: 8px;
+}
+
+.mat-mdc-form-field-2 {
+  width: 49%;
+}
+
+.mat-mdc-form-field-3 {
+  width: 32%;
+}
+
+.field-container {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.field-container:first-child {
+  margin-top: 16px;
+}
+
+.top-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 15px;
+}

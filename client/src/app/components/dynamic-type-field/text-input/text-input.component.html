@@ -1,0 +1,6 @@
+<mat-form-field class="example-full-width">
+    <mat-label>{{field.name}}</mat-label>
+    <input matInput [placeholder]="field.placeholder || ''" [formControl]="control"
+        [type]="field.type === 'text' ? 'text' : 'number'" (change)="onChange()">
+    <mat-hint>{{field.help}}</mat-hint>
+</mat-form-field>

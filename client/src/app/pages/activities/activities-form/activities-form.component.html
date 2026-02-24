@@ -1,0 +1,83 @@
+<div class="top-menu">
+  <action-select class="mat-mdc-form-field" name="Документы" [actions]="documentActions" />
+</div>
+
+<mat-tab-group [selectedIndex]="selectedTabIndex"
+  (selectedTabChange)="onTabChange($event)">
+  <mat-tab>
+    <form [formGroup]="form">
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">event</mat-icon>
+        Информация
+      </ng-template>
+
+      <div class="field-container">
+        <mat-form-field class="mat-mdc-form-field-2">
+          <mat-label>Название мероприятия</mat-label>
+          <input matInput formControlName="name" (change)="saveActivity()">
+        </mat-form-field>
+
+        <mat-form-field class="mat-mdc-form-field-2">
+          <mat-label>Родитель</mat-label>
+          <input matInput formControlName="parent" [matAutocomplete]="auto">
+          <mat-autocomplete #auto="matAutocomplete">
+            @for (option of parents; track option) {
+            <mat-option [value]="option.name" (click)="updateParent(option)">
+              {{option.start_period | date:'dd.MM.yyyy'}} - {{option.end_period | date:'dd.MM.yyyy'}} <br>
+              {{option.name}}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+
+      <div class="field-container">
+        <mat-form-field class="mat-mdc-form-field-3">
+          <mat-label>Даты проведения</mat-label>
+          <mat-date-range-input [rangePicker]="picker1">
+            <input matStartDate placeholder="ДД.ММ.ГГГГ" formControlName="start_period" (dateChange)="saveActivity()">
+            <input matEndDate placeholder="ДД.ММ.ГГГГ" formControlName="end_period" (dateChange)="saveActivity()">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker1></mat-date-range-picker>
+        </mat-form-field>
+
+        <mat-form-field class="mat-mdc-form-field-3">
+          <mat-label>Время начала</mat-label>
+          <input matInput [matTimepicker]="picker2" formControlName="start_time"
+            (change)="timeSelected(null, 'start_time')">
+          <mat-timepicker-toggle matIconSuffix [for]="picker2" />
+          <mat-timepicker #picker2 (selected)="timeSelected($event.value, 'start_time')" />
+        </mat-form-field>
+
+        <mat-form-field class="mat-mdc-form-field-3">
+          <mat-label>Время окончания</mat-label>
+          <input matInput [matTimepicker]="picker3" formControlName="end_time"
+            (change)="timeSelected(null, 'end_time')">
+          <mat-timepicker-toggle matIconSuffix [for]="picker3" />
+          <mat-timepicker #picker3 (selected)="timeSelected($event.value, 'end_time')" />
+        </mat-form-field>
+      </div>
+    </form>
+
+    <div class="container">
+      <div class="activity-container">
+        @for (item of childrenActivities; track item) {
+        <app-activity-card [activity]="item" [canDelete]="false"></app-activity-card>
+        }
+      </div>
+    </div>
+
+  </mat-tab>
+
+  <mat-tab >
+    <ng-template mat-tab-label>
+      <mat-icon class="tab-icon">people</mat-icon>
+      Участники
+    </ng-template>
+
+    <app-participations-list [activity_id]="id"></app-participations-list>
+
+  </mat-tab>
+</mat-tab-group>
+

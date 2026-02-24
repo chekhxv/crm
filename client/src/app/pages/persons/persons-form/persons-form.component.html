@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="top-menu">
+    <action-select name="Форма" [actions]="formActions" [grey]="true" />
+
+    <button mat-fab color="primary" class="mod" (click)="openPersonGroups()">
+      <mat-icon>groups</mat-icon>
+    </button>
+
+    <button mat-fab color="primary" class="mod" (click)="openPersonActivities()">
+      <mat-icon>event</mat-icon>
+    </button>
+
+    <action-select name="Документы" [actions]="documentActions" />
+  </div>
+
+  <div class="tab-container">
+    <div class="tab-group">
+      @if (viewMode === 'documents') {
+        <app-documents-templates-list
+          [embedded]="true"
+          [entityTypeIdInput]="1"
+          [entityIdInput]="id"
+          [searchQueryInput]="documentsSearchQuery"
+          [returnUrlInput]="router.url"
+          (back)="closeDocumentsList()"
+        />
+      } @else {
+        <mat-tab-group [selectedIndex]="selected.value" (selectedIndexChange)="changeTab($event)">
+          @for (tab of tabs; track tab; let index = $index) {
+            <mat-tab [label]="tab">
+              <app-dynamic-fields-form
+                [item]="person"
+                [fields]="structuredFields"
+                [sections]="structuredSections"
+                (onUpdate)="updatePerson($event)"
+              >
+              </app-dynamic-fields-form>
+
+              @if (index === 0) {
+                <div class="user-container">
+                  @if (user && perm.canReadUsers()) {
+                    <app-dynamic-fields-form
+                      [item]="user"
+                      [fields]="[]"
+                      [sections]="userSections"
+                      [disabled]="!perm.canWriteUsers()"
+                      (onUpdate)="updateUser($event)"
+                    >
+                    </app-dynamic-fields-form>
+                  }
+                </div>
+              }
+
+              <button mat-menu-item (click)="openPersonPeriods()"></button>
+            </mat-tab>
+          }
+        </mat-tab-group>
+      }
+    </div>
+  </div>
+</div>

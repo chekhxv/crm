@@ -1,0 +1,8 @@
+<mat-form-field>
+    <mat-label>{{field.name}}</mat-label>
+    <input matInput [matDatepicker]="picker" [placeholder]="field.placeholder || 'ДД.ММ.ГГГГ'" [formControl]="control"
+        (dateChange)="onChange()">
+    <mat-hint>{{field.help}}</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>

@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+@import "./styles/documents-material-overrides.css";
+@import "../node_modules/@angular/material/prebuilt-themes/rose-red.css";
+
+body,
+html {
+    height: 100%;
+    margin: 0;
+}
+
+/* body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+} */
+
+.page {
+    position: relative;
+    overflow: auto;
+    display: block;
+}
+
+mat-form-field.mod .mat-mdc-select-arrow-wrapper {
+    background-color: #FFF8F7;
+    padding: 3px;
+    padding-left: 8px;
+    padding-right: 8px;
+    height: 32px;
+    margin-top: -8px;
+    margin-bottom: -6px;
+    border-radius: 40%;
+    box-sizing: border-box;
+}
+
+mat-form-field.mod .mat-mdc-text-field-wrapper {
+    border-radius: 10px;
+    border: 1px solid #E7D6D7;
+    background-color: white;
+}
+
+mat-form-field.mod.grey .mat-mdc-text-field-wrapper {
+    background-color: #22191A1A;
+}
+
+mat-form-field.mod .mdc-line-ripple::after, mat-form-field.mod .mdc-line-ripple::before {
+    display: none !important;
+}
+
+mat-form-field.mod .mat-mdc-select-placeholder {
+    color: black;
+}
+
+.mat-mdc-select-panel.mod {
+    background-color: white;
+}
+
+.mat-mdc-select-panel.mod .mat-mdc-option-active:not(:hover) {
+    background-color: unset !important;
+}
+
+button.mod {
+    background-color: white;
+    box-shadow: none;
+    border: 1px solid #E7D6D7;
+    width: 72px;
+}
+
+button.mod:hover {
+    box-shadow: none;
+}

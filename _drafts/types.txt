@@ -1,0 +1,10 @@
+text    | tel, email, url
+
+integer
+float
+
+date
+time
+interval
+
+boolean

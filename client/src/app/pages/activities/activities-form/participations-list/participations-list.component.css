@@ -1,0 +1,9 @@
+table {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.form-select {
+  margin-bottom: -8px;
+  margin-top: 8px;
+}

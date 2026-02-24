@@ -1,0 +1,12 @@
+.container {
+  position: relative;
+  margin-top: 10px;
+
+  display: flex;
+  height: calc(100vh - 75px);
+  width: 100%;
+}
+
+:host ::ng-deep .no-x-scroll .table-container {
+  overflow-x: hidden !important;
+}

@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>{{data.title || 'Поиск человека'}}</h2>
+<mat-dialog-content [formGroup]="form">
+
+  <mat-form-field class="form-field">
+    <mat-label>ФИО или ID</mat-label>
+    <input matInput formControlName="field" [matAutocomplete]="auto">
+
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (option of persons; track option) {
+      <mat-option value="{{option.surname}} {{option.name}} {{option.patronymic}}" (click)="personSelected(option)">
+        {{option.surname}} {{option.name}} {{option.patronymic}} <br>
+        id: {{option.id}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Фамилия</mat-label>
+    <input matInput formControlName="surname" [matAutocomplete]="auto">
+
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (option of persons; track option) {
+      <mat-option value="{{option.surname}}" (click)="personSelected(option)">
+        {{option.surname}} {{option.name}} {{option.patronymic}} <br>
+        id: {{option.id}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Имя</mat-label>
+    <input matInput formControlName="name" [matAutocomplete]="auto">
+
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (option of persons; track option) {
+      <mat-option value="{{option.name}}" (click)="personSelected(option)">
+        {{option.surname}} {{option.name}} {{option.patronymic}} <br>
+        id: {{option.id}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Отчество</mat-label>
+    <input matInput formControlName="patronymic" [matAutocomplete]="auto">
+
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (option of persons; track option) {
+      <mat-option value="{{option.patronymic}}" (click)="personSelected(option)">
+        {{option.surname}} {{option.name}} {{option.patronymic}} <br>
+        id: {{option.id}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  @if (data.form && data.form.length && data.values) {
+  @for (field of data.form; track field) {
+  <div class="form-field">
+    <app-dynamic-type-field [field]="field" (onUpdate)="updateField($event, field.id)"
+      [value]="data.values[field.id]"></app-dynamic-type-field>
+  </div>
+  }
+  }
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button [mat-dialog-close]="null">{{data.reject || 'Отмена'}}</button>
+  <button mat-flat-button [mat-dialog-close]="selectedData" cdkFocusInitial
+    [disabled]="form.invalid || !selectedPerson">{{data.accept ||
+    'OK'}}</button>
+</mat-dialog-actions>

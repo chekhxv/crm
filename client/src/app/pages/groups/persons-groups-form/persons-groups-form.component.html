@@ -1,0 +1,38 @@
+<div class="container">
+  <mat-card appearance="outlined">
+    <mat-card-content class="card-content">
+      <section>
+        <div class="button-row">
+          <div class="flex-container">
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            @if (group) {
+            <button mat-raised-button (click)="openGroup()">{{group.name}}</button>
+            }
+            @if (person) {
+            <button mat-raised-button (click)="openPerson()">{{person.name}} {{person.surname}}</button>
+            }
+          </div>
+        </div>
+      </section>
+    </mat-card-content>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="openPersonGroupPeriods()">
+        <mat-icon>event</mat-icon>
+        <span>Периоды участия</span>
+      </button>
+      <button mat-menu-item (click)="openSettingsForm()">
+        <mat-icon>settings</mat-icon>
+        <span>Настроить форму</span>
+      </button>
+    </mat-menu>
+  </mat-card>
+
+  @if (person) {
+  <app-dynamic-fields-form [item]="person" [fields]="structuredFields" [sections]="structuredSections"
+    (onUpdate)="updateParticipation($event)"></app-dynamic-fields-form>
+  }
+
+</div>

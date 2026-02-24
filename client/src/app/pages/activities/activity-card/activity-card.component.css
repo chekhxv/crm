@@ -1,0 +1,17 @@
+.button-container {
+  display: flex;
+  justify-content: center;
+  width: 80px;
+}
+
+.children-container {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.children-activity-container {
+  width: 100%;
+  margin-right: 20px;
+}

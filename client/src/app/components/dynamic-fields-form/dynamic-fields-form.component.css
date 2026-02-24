@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  width: 100%;
+  --field-gap: 16px;
+}
+
+/* 5 гибких колонок, без горизонтального скролла */
+.row-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* ← каждая колонка растягивается/сжимается */
+  gap: var(--field-gap);
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+  overflow-x: visible; /* или просто убери строку */
+}
+
+/* ячейка */
+.field-container {
+  width: 100%;
+  min-width: 0;              /* критично для корректного сжатия контента */
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* на всю строку (textarea и т.п.) */
+.field-container.full-width {
+  grid-column: 1 / -1;
+}
+
+/* растянуть хост вложенного компонента */
+.field-container > app-dynamic-type-field,
+.field-container > [type-field] {
+  display: block;
+  width: 100%;
+}
+
+/* тянем материал-поля полностью */
+.field-container .mat-mdc-form-field,
+.field-container .mat-mdc-form-field-infix,
+.field-container .mat-mdc-text-field-wrapper {
+  width: 100%;
+}

@@ -1,0 +1,132 @@
+<div class="container">
+
+  @if (showHeader) {
+  <div class="form-group">
+    @for (action of headerMenu; track action.name) {
+      <action-select [name]="action.name" [grey]="!!action.grey" [actions]="action.actions" />
+    }
+
+    <mat-form-field class="mat-mdc-form-field mod">
+      <mat-label>Найти</mat-label>
+      <input matInput (keyup)="preApplyFilter($event, 'fts')" placeholder="Введите запрос..." #input>
+    </mat-form-field>
+  </div>
+  }
+
+
+  @if (isLoadingResults) {
+  <app-loader></app-loader>
+  }
+
+  <div class="table-container">
+
+    <table mat-table [dataSource]="items" class="table" cdkDropList cdkDropListOrientation="horizontal"
+      (cdkDropListDropped)="dropColumns($event)">
+
+      <ng-container [matColumnDef]="column.id" *ngFor="let column of dynamicColumns; let i = index">
+
+        @if (column.id == 'manage') {
+        <th mat-header-cell *matHeaderCellDef cdkDrag class="drag-box">
+          {{column.name}}
+        </th>
+
+        <td mat-cell *matCellDef="let row" (dblclick)="runFunc(dblClick, row)">
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            @for (btn of manageMenu; track btn) {
+            <button mat-menu-item (click)="runFunc(btn.func, row)">
+              <mat-icon>{{btn.icon}}</mat-icon>
+              <span>{{btn.text}}</span>
+            </button>
+            }
+          </mat-menu>
+        </td>
+        } @else if (column.type == 'boolean') {
+
+        <th mat-header-cell *matHeaderCellDef cdkDrag class="drag-box">
+          <div class="th-filter">
+            <mat-form-field class="filter-input">
+              <mat-label>{{column.name}}</mat-label>
+              <mat-select (selectionChange)="applyFilter($event.value, column.id)">
+                <mat-option [value]="null">Очистить</mat-option>
+                <mat-option value="true">Да</mat-option>
+                <mat-option value="false">Нет</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let row" (dblclick)="runFunc(dblClick, row)">
+          <mat-checkbox [checked]="row[column.id] || row.data[column.id]" disabled="true">
+          </mat-checkbox>
+        </td>
+        } @else if (column.type == 'date') {
+        <th mat-header-cell *matHeaderCellDef cdkDrag class="drag-box">
+          <div class="th-filter">
+            <mat-form-field class="filter-input">
+              <mat-label>{{column.name}}</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate placeholder="ДД.ММ.ГГГГ"
+                  (dateChange)="applyFilter($event.value, column.id+'_from', 'date')">
+                <input matEndDate placeholder="ДД.ММ.ГГГГ"
+                  (dateChange)="applyFilter($event.value, column.id+'_to', 'date')">
+              </mat-date-range-input>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let row" (dblclick)="runFunc(dblClick, row)">
+          {{(row[column.id] || row.data[column.id]) | date:'dd.MM.YYYY'}}
+        </td>
+        }
+        @else if (column.type == 'list') {
+        <th mat-header-cell *matHeaderCellDef cdkDrag class="drag-box">
+          <div class="th-filter">
+            <mat-form-field class="filter-input">
+              <mat-label>{{column.name}}</mat-label>
+              <mat-select multiple (selectionChange)="applyFilter($event.value, column.id, 'list')">
+                @if (column.is_multi) {
+                <mat-option value="all">Только вхождение всех</mat-option>
+                }
+
+                @for (option of getOptions(column.list_id); track option; let i = $index) {
+                <mat-option [value]="option.id">{{option.name}}</mat-option>
+                }
+
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let row" (dblclick)="runFunc(dblClick, row)">
+          {{getOptionNames(row[column.id] || row.data[column.id], column.list_id)}}
+        </td>
+        }
+        @else {
+        <th mat-header-cell *matHeaderCellDef cdkDrag class="drag-box">
+          <div class="th-filter">
+            <mat-form-field class="filter-input">
+              <mat-label>{{column.name}}</mat-label>
+              <input matInput (keyup)="preApplyFilter($event, column.id)">
+            </mat-form-field>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let row" (dblclick)="runFunc(dblClick, row)">
+          {{row[column.id] || row.data[column.id]}}
+        </td>
+        }
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+  </div>
+
+  <div [hidden]="!countPage">
+    <mat-paginator [length]="resultsLength" [pageSizeOptions]="[25, 50, 100]"
+      [showFirstLastButtons]="true"></mat-paginator>
+  </div>
+
+</div>

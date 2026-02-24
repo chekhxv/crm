@@ -1,0 +1,59 @@
+<div class="page">
+
+    <div class="menu">
+        <div>
+            <mat-list>
+                <div class="button-container" *ngFor="let item of menuItems">
+                    @if (item.isMenu) {
+                    <button mat-fab extended [matMenuTriggerFor]="appMenu" [matMenuTriggerData]="item">
+                        <mat-icon>{{item.icon}}</mat-icon>
+                        {{item.name}}
+                    </button>
+                    } @else {
+                    <button mat-fab extended (click)="item.onClick()">
+                        <mat-icon>{{item.icon}}</mat-icon>
+                        {{item.name}}
+                    </button>
+                    }
+
+                </div>
+            </mat-list>
+
+            <mat-menu #appMenu="matMenu">
+                <ng-template matMenuContent let-aliasMenuItems="menuItems">
+                    <ng-container *ngFor="let item of aliasMenuItems">
+                        <button *ngIf="!item.children?.length" mat-menu-item (click)="item.onClick()">
+                            {{item.name}}
+                        </button>
+
+                        <ng-container *ngIf="item.children?.length">
+                            <button mat-menu-item [matMenuTriggerFor]="childMenu">{{ item.name }}</button>
+                            <mat-menu #childMenu="matMenu">
+                                <button mat-menu-item *ngFor="let sub of item.children" (click)="sub.onClick()">
+                                    {{ sub.name }}
+                                </button>
+                            </mat-menu>
+                        </ng-container>
+                    </ng-container>
+                </ng-template>
+            </mat-menu>
+
+        </div>
+        <div>
+            <mat-list>
+                <div class="button-container" *ngFor="let item of bottomItems">
+                    <button mat-fab extended (click)="item.onClick()">
+                        <mat-icon>{{item.icon}}</mat-icon>
+                        {{item.name}}
+                    </button>
+                </div>
+            </mat-list>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <router-outlet></router-outlet>
+    </div>
+
+</div>

@@ -1,0 +1,30 @@
+<div class="page">
+    <form class="login-form" [formGroup]="form">
+        <mat-card appearance="outlined">
+            <mat-card-header class="center-title">
+                <mat-card-title>Вход в систему</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="input">
+                    <mat-form-field>
+                        <mat-label>Enter your login</mat-label>
+                        <input matInput placeholder="pat@example.com" formControlName="login" />
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Enter your password</mat-label>
+                        <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" />
+                        <button mat-icon-button matSuffix (click)="passwordClickEvent($event)"
+                            [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide()">
+                            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions class="button-block">
+                <button mat-flat-button (click)="login()" [disabled]="form.invalid || form.disabled">Войти</button>
+                <!-- <button mat-flat-button>Забыл(а) пароль?</button> -->
+            </mat-card-actions>
+        </mat-card>
+    </form>
+</div>

@@ -1,0 +1,9 @@
+.field-container mat-form-field+mat-form-field {
+  margin-left: 8px;
+  width: 100%;
+  position: relative;
+}
+
+mat-dialog-content {
+  width: 400px;
+}

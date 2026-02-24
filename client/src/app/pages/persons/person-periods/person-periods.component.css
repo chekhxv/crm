@@ -1,0 +1,69 @@
+.form-group {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.header-button {
+  margin-right: 8px;
+}
+
+.w-25 {
+  width: 25%;
+  min-width: 220px;
+}
+
+.w-18 {
+  width: 18%;
+  min-width: 180px;
+}
+
+.container {
+  background: transparent;
+}
+
+.table-wrap {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-wrap table {
+  width: 100%;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 8px 12px;
+}
+
+.empty {
+  padding: 16px;
+  color: #666;
+}
+
+.period-dialog .mat-mdc-dialog-content {
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.loader {
+  height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #666;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}

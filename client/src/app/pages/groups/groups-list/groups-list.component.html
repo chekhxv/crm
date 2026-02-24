@@ -1,0 +1,15 @@
+<mat-tab-group [selectedIndex]="selected.value" (selectedIndexChange)="changeTab($event)" class="tab-group"
+  dynamicHeight>
+  @for (type of types; track type) {
+  <mat-tab [label]="type.name">
+    <div class="container">
+      @if (currentGroupId) {
+      <app-dynamic-fields-table entityPage="groups" countPage="groups/count" fieldsPage="group_fields"
+        [headerMenu]="headerMenu" (runFunction)="childFunction($event)" [manageMenu]="manageMenu" dblClick="editGroup"
+        [updater]="tableUpdater" [params]="{ 'type_id': type.id, 'group_type_id': type.id }">
+      </app-dynamic-fields-table>
+      }
+    </div>
+  </mat-tab>
+  }
+</mat-tab-group>

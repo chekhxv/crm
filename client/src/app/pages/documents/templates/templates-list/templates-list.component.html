@@ -1,0 +1,186 @@
+<section class="docs-scope docs-page">
+
+  <div class="page" [class.embedded]="embedded">
+    <div class="header">
+      <button mat-icon-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <div class="title">Список шаблонов</div>
+
+      <button mat-icon-button class="filter-btn" [matMenuTriggerFor]="filtersMenu" #filterTrigger="matMenuTrigger">
+        <mat-icon>filter_alt</mat-icon>
+      </button>
+
+      <mat-menu #filtersMenu="matMenu" class="filters-menu">
+        <div class="filters-menu-inner" (click)="$event.stopPropagation()">
+          <mat-checkbox [(ngModel)]="filterAvailable" (change)="onToggleAvailabilityFilters()">
+            Доступные шаблоны
+          </mat-checkbox>
+          <mat-checkbox [(ngModel)]="filterUnavailable" (change)="onToggleAvailabilityFilters()">
+            Недоступные шаблоны
+          </mat-checkbox>
+        </div>
+      </mat-menu>
+
+      <mat-form-field appearance="outline" class="search">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput placeholder="Найти" [formControl]="searchCtrl" />
+      </mat-form-field>
+
+      <button mat-flat-button class="upload-btn" (click)="openUpload()">
+        <mat-icon>upload</mat-icon>
+        <span>Загрузить</span>
+      </button>
+    </div>
+
+    <div class="table">
+      <div class="thead">
+        <div class="cell check">
+          <mat-checkbox
+            [checked]="areAllOnPageSelected()"
+            [indeterminate]="isMasterIndeterminate()"
+            (change)="toggleAllOnPage($event.checked)"
+          ></mat-checkbox>
+        </div>
+        <div class="cell menu"></div>
+        <div class="cell th">Название</div>
+        <div class="cell th">Скачать</div>
+        <div class="cell th">Теги</div>
+        <div class="cell th">Изменено</div>
+      </div>
+
+      @if (isLoading) {
+        <div class="loading">
+          <mat-progress-spinner diameter="28" mode="indeterminate"></mat-progress-spinner>
+        </div>
+      }
+
+      @if (!isLoading && !pagedTemplates.length) {
+        <div class="empty">Шаблонов нет</div>
+      } @else {
+        @for (t of pagedTemplates; track t.id) {
+          <div class="row" [class.row-selected]="isSelected(t)">
+            <div class="cell check">
+              <mat-checkbox [checked]="isSelected(t)" (change)="toggleRow(t, $event.checked)"></mat-checkbox>
+            </div>
+
+            <div class="cell menu">
+              <button mat-icon-button class="more-btn" [matMenuTriggerFor]="rowMenu" (click)="openRowMenu(t)">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+            </div>
+
+            <div class="cell name">
+              <span class="name-text">{{ t.name }}</span>
+
+                @if (!isTemplateAvailable(t)) {
+                  <button
+                    mat-icon-button
+                    class="warn-btn"
+                    [matMenuTriggerFor]="reasonMenu"
+                    (click)="openReasonMenu(t)"
+                  >
+                    <mat-icon>error_outline</mat-icon>
+                  </button>
+                }
+            </div>
+
+            <div class="cell download">
+              <button
+                mat-flat-button
+                class="create-btn"
+                (click)="createFromTemplate(t)"
+                [disabled]="!isTemplateAvailable(t)"
+                [matTooltip]="!isTemplateAvailable(t) ? (getUnavailableReason(t) || 'Шаблон не применим в этом контексте') : ''"
+              >
+                <mat-icon>download</mat-icon>
+                <span>Создать документ</span>
+              </button>
+            </div>
+
+            <div class="cell tags">
+              <div class="tags-wrap">
+                @for (tag of getTags(t).slice(0, maxTags); track tag) {
+                  <span class="tag">{{ tag }}</span>
+                }
+                @if (getTags(t).length > maxTags) {
+                  <span class="tag tag-more">…</span>
+                }
+              </div>
+            </div>
+
+            <div class="cell updated">{{ getUpdatedAt(t) || '—' }}</div>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="footer">
+      <div class="footer-left">Выбрано: {{ selectedCount }}</div>
+      <div class="footer-mid">Всего: {{ totalCount }}</div>
+      <div class="footer-mid">Страницы: {{ pagesCount }}</div>
+
+      <div class="footer-right">
+        <span class="page-size-label">На странице:</span>
+        <mat-form-field appearance="outline" class="page-size">
+          <mat-select
+            [disabled]="!totalCount"
+            [value]="totalCount ? pageSize : 0"
+            (selectionChange)="onPageSizeChange($event)"
+          >
+            @for (opt of pageSizeOptions; track opt) {
+              <mat-option [value]="opt">{{ opt }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <button mat-button class="delete-link" [disabled]="!selectedCount" (click)="deleteSelected()">
+      <mat-icon>delete</mat-icon>
+      <span>Удалить</span>
+    </button>
+
+    <mat-menu #rowMenu="matMenu" class="row-menu">
+
+      @if (activeRow && !isTemplateAvailable(activeRow)) {
+        <button mat-menu-item disabled class="menu-warning">
+          <span class="menu-warning-text">
+            {{ getUnavailableReason(activeRow) || 'Шаблон не применим в этом контексте.' }}
+          </span>
+        </button>
+
+        <button mat-menu-item class="menu-warning-link" (click)="editActive()">
+          Редактировать шаблон
+        </button>
+
+        <div class="menu-sep"></div>
+      }
+
+      <button mat-menu-item (click)="editActive()">
+        <mat-icon>edit</mat-icon>
+        <span>Редактировать</span>
+      </button>
+
+      <button mat-menu-item (click)="deleteActive()">
+        <mat-icon>delete</mat-icon>
+        <span>Удалить</span>
+      </button>
+
+      <button mat-menu-item (click)="downloadActive()">
+        <mat-icon>download</mat-icon>
+        <span>Скачать шаблон</span>
+      </button>
+
+    </mat-menu>
+
+    <mat-menu #reasonMenu="matMenu" class="reason-menu">
+      <div class="reason-inner">
+        <div class="reason-text">{{ activeReasonRow ? (getUnavailableReason(activeReasonRow) || '') : '' }}</div>
+        <button mat-button class="reason-link" (click)="editActive()">Редактировать шаблон</button>
+      </div>
+    </mat-menu>
+  </div>
+  
+</section>

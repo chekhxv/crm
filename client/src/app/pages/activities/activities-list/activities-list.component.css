@@ -1,0 +1,20 @@
+.form-group {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.activity-container {
+  height: calc(100vh - 162px);
+  overflow-y: auto;
+}
+
+.paginator {
+  background-color: white;
+}
+
+.mat-mdc-form-field {
+  width: auto;
+}
